@@ -17,15 +17,22 @@ PURE_GIT_PULL=0
 fpath+=($HOME/.zsh/pure)
 autoload -U promptinit; promptinit
 
-psvar[13]=0
 zstyle :prompt:pure:git:dirty detailed yes
 zstyle :prompt:pure:host show no
+zstyle :prompt:pure:user color yellow
+zstyle :prompt:pure:host color green
 
 prompt pure
 
-# enable zsh vi-mode
-bindkey -v
-export KEYTIMEOUT=1 # make switching between modes faster
+
+# ~~~~~~~~~~~~~~~ Key Bindings ~~~~~~~~~~~~~~~~~~~~~~~~
+
+bindkey "${terminfo[khome]}" beginning-of-line
+bindkey "${terminfo[kend]}"  end-of-line
+bindkey "${terminfo[kdch1]}" delete-char
+bindkey "${terminfo[kich1]}" overwrite-mode
+bindkey "${terminfo[kpp]}"   up-line-or-history
+bindkey "${terminfo[knp]}"   down-line-or-history
 
 
 # ~~~~~~~~~~~~~~~ Environment Variables ~~~~~~~~~~~~~~~~~~~~~~~~
@@ -38,6 +45,10 @@ fi
 
 export LANG="en_US.UTF-8"
 
+export KUBECONFIG=~/.kube/config
+
+export GITUSER="jeff-cevaal"
+
 
 # ~~~~~~~~~~~~~~~ Mise ~~~~~~~~~~~~~~~~~~~~~~~~
 
@@ -45,21 +56,6 @@ export LANG="en_US.UTF-8"
 if command -v mise > /dev/null ; then
   eval "$($HOME/.local/bin/mise activate zsh)"
 fi
-
-
-# ~~~~~~~~~~~~~~~ Path ~~~~~~~~~~~~~~~~~~~~~~~~
-
-
-#path = (
-#     $path
-#     $HOME/.local/bin
-#)
-
-# Remove duplicate entries and non-existent directories
-#typeset -U path
-#path($^path(N-/))
-
-#export PATH
 
 
 # ~~~~~~~~~~~~~~~ Aliases ~~~~~~~~~~~~~~~~~~~~~~~~
@@ -71,10 +67,6 @@ alias t='tmux'
 alias e='exit'
 alias ssn='sudo shutdown now'
 alias srn='sudo reboot now'
-
-if command -v bat > /dev/null ; then
-  alias cat='bat'
-fi
 
 if command -v lsd > /dev/null ; then
   alias ls='lsd'
@@ -89,6 +81,8 @@ alias gp='git pull'
 alias gs='git status'
 alias lg='lazygit'
 
+alias cz c='cz commit'
+
 # kubernetes
 alias k='kubectl'
 alias kgp='kubectl get pods'
@@ -99,6 +93,9 @@ alias fgk='flux get kustomizations'
 
 # devpod
 alias ds='devpod ssh'
+
+# garage
+alias garage='kubectl exec -n garage deploy/garage -- /garage'
 
 
 # ~~~~~~~~~~~~~~~ Completion ~~~~~~~~~~~~~~~~~~~~~~~~
